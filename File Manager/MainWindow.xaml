@@ -11,11 +11,12 @@
         <TabControl HorizontalAlignment="Center" Height="364" Margin="0,60,0,0" VerticalAlignment="Top" Width="780" SelectionChanged="TabControl_SelectionChanged">
             <TabItem Header="TabItem">
                 <Grid Background="#FFE5E5E5">
-                    <TextBox x:Name="path" HorizontalAlignment="Left" Height="21" Margin="65,15,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="588" TextChanged="TextBox_TextChanged" KeyDown="TextBox_KeyDown"/>
-                    <Label x:Name="Путь" Content="Путь:" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top"/>
-                    <Button x:Name="Обзор" Content="Обзор" HorizontalAlignment="Left" Margin="671,16,0,0" VerticalAlignment="Top" Width="80"/>
+                    <TextBox x:Name="path" HorizontalAlignment="Left" Height="21" Margin="66,10,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="601" TextChanged="TextBox_TextChanged" KeyDown="TextBox_KeyDown"/>
+                    <Label x:Name="Путь" Content="Путь:" HorizontalAlignment="Left" Margin="10,5,0,0" VerticalAlignment="Top"/>
+                    <Button x:Name="Обзор" Content="Обзор" HorizontalAlignment="Left" Margin="684,11,0,0" VerticalAlignment="Top" Width="80" Click="Обзор_Click"/>
                     <ListBox x:Name="files" HorizontalAlignment="Center" Height="241" Margin="0,64,0,0" VerticalAlignment="Top" Width="754" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="files_MouseDoubleClick"/>
                     <Button x:Name="Back" Content="Назад" HorizontalAlignment="Left" Height="18" Margin="48,41,0,0" VerticalAlignment="Top" Width="48" Click="Back_Click"/>
+                    <Button Content="Вперед" HorizontalAlignment="Left" Margin="110,41,0,0" VerticalAlignment="Top" Height="18" Width="50"/>
 
 
                 </Grid>
@@ -28,10 +29,11 @@
             </ListBox>
         </TabControl>
         <Menu x:Name="MainMenu" d:IsMainMenu="True" Height="22" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5">
-            <MenuItem Header="Меню" Click="MenuItem_Click" >
+            <MenuItem x:Name="Menu" Header="Меню" Click="MenuItem_Click" >
                 <Button/>
                 <Button/>
             </MenuItem>
+            <MenuItem x:Name="About" Header="О программе"/>
         </Menu>
 
 

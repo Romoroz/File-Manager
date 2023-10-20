@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -128,6 +129,17 @@ namespace File_Manager
             {
                 files.Items.Add(item.ToString());
             }
+            path.Text = directory;
+        }
+
+        private void Обзор_Click(object sender, RoutedEventArgs e)
+        {
+            OpenFileDialog opd = new OpenFileDialog();
+            opd.Multiselect = false;
+            opd.InitialDirectory = directory;
+            opd.Filter = "";
+            opd.Title = "Путь";
+            opd.ShowDialog();
         }
     }
 }
