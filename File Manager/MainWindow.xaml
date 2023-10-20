@@ -8,12 +8,6 @@
         mc:Ignorable="d"
         Title="File Manager" Height="450" Width="800">
     <Grid x:Name="File_Manager">
-        <Menu Margin="0,0,0,414">
-            <MenuItem Header="Меню" Click="MenuItem_Click">
-                <Button/>
-                <Button/>
-            </MenuItem>
-        </Menu>
         <TabControl HorizontalAlignment="Center" Height="364" Margin="0,60,0,0" VerticalAlignment="Top" Width="780" SelectionChanged="TabControl_SelectionChanged">
             <TabItem Header="TabItem">
                 <Grid Background="#FFE5E5E5">
@@ -33,7 +27,13 @@
                 <ListBox Height="162" Width="256" d:ItemsSource="{d:SampleData ItemCount=5}"/>
             </ListBox>
         </TabControl>
-        
+        <Menu x:Name="MainMenu" d:IsMainMenu="True" Height="22" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5">
+            <MenuItem Header="Меню" Click="MenuItem_Click" >
+                <Button/>
+                <Button/>
+            </MenuItem>
+        </Menu>
+
 
     </Grid>
 </Window>
