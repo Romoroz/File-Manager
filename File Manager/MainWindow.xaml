@@ -8,32 +8,36 @@
         mc:Ignorable="d"
         Title="File Manager" Height="450" Width="800">
     <Grid x:Name="File_Manager">
-        <TabControl HorizontalAlignment="Center" Height="364" Margin="0,60,0,0" VerticalAlignment="Top" Width="780" SelectionChanged="TabControl_SelectionChanged">
-            <TabItem Header="TabItem">
+        <TabControl x:Name="Tabs" HorizontalAlignment="Center" Height="364" Margin="0,60,0,0" VerticalAlignment="Top" Width="780" SelectionChanged="TabControl_SelectionChanged">
+            <TabItem x:Name="DF" Header="TabItem">
                 <Grid Background="#FFE5E5E5">
                     <TextBox x:Name="path" HorizontalAlignment="Left" Height="21" Margin="66,10,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="601" TextChanged="TextBox_TextChanged" KeyDown="TextBox_KeyDown"/>
                     <Label x:Name="Путь" Content="Путь:" HorizontalAlignment="Left" Margin="10,5,0,0" VerticalAlignment="Top"/>
                     <Button x:Name="Обзор" Content="Обзор" HorizontalAlignment="Left" Margin="684,11,0,0" VerticalAlignment="Top" Width="80" Click="Обзор_Click"/>
                     <ListBox x:Name="files" HorizontalAlignment="Center" Height="241" Margin="0,64,0,0" VerticalAlignment="Top" Width="754" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="files_MouseDoubleClick"/>
                     <Button x:Name="Back" Content="Назад" HorizontalAlignment="Left" Height="18" Margin="48,41,0,0" VerticalAlignment="Top" Width="48" Click="Back_Click"/>
-                    <Button Content="Вперед" HorizontalAlignment="Left" Margin="110,41,0,0" VerticalAlignment="Top" Height="18" Width="50"/>
-
-
+                    <Button x:Name="Forward" Content="Вперед" HorizontalAlignment="Left" Margin="110,41,0,0" VerticalAlignment="Top" Height="18" Width="50" Click="Forward_Click"/>
                 </Grid>
             </TabItem>
-            <TabItem Header="TabItem">
-                <Grid Background="#FFE5E5E5"/>
+            <TabItem x:Name="DF2" Header="TabItem">
+                <Grid Background="#FFE5E5E5">
+                    <Grid Background="#FFE5E5E5">
+                        <TextBox x:Name="path1" HorizontalAlignment="Left" Height="21" Margin="66,10,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="601" TextChanged="TextBox_TextChanged" KeyDown="TextBox_KeyDown"/>
+                        <Label x:Name="Путь1" Content="Путь:" HorizontalAlignment="Left" Margin="10,5,0,0" VerticalAlignment="Top"/>
+                        <Button x:Name="Обзор1" Content="Обзор" HorizontalAlignment="Left" Margin="684,11,0,0" VerticalAlignment="Top" Width="80" Click="Обзор_Click"/>
+                        <ListBox x:Name="files1" HorizontalAlignment="Center" Height="241" Margin="0,64,0,0" VerticalAlignment="Top" Width="754" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="files_MouseDoubleClick"/>
+                        <Button x:Name="Back1" Content="Назад" HorizontalAlignment="Left" Height="18" Margin="48,41,0,0" VerticalAlignment="Top" Width="48" Click="Back_Click"/>
+                        <Button x:Name="Forward1" Content="Вперед" HorizontalAlignment="Left" Margin="110,41,0,0" VerticalAlignment="Top" Height="18" Width="50" Click="Forward_Click"/>
+                    </Grid>
+                </Grid>
             </TabItem>
-            <ListBox Height="253" Width="727">
-                <ListBox Height="162" Width="256" d:ItemsSource="{d:SampleData ItemCount=5}"/>
-            </ListBox>
         </TabControl>
         <Menu x:Name="MainMenu" d:IsMainMenu="True" Height="22" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5">
             <MenuItem x:Name="Menu" Header="Меню" Click="MenuItem_Click" >
-                <Button/>
+                <Button x:Name="Options" Content="Параметры" Click="Options_Click" />
                 <Button/>
             </MenuItem>
-            <MenuItem x:Name="About" Header="О программе"/>
+            <MenuItem x:Name="About" Header="О программе" Click="About_Click"/>
         </Menu>
 
 

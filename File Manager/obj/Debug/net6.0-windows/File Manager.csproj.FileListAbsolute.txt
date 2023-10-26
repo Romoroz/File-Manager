@@ -18,3 +18,7 @@ C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\r
 C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\File Manager.pdb
 C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\File Manager.genruntimeconfig.cache
 C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\ref\File Manager.dll
+C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\About.g.cs
+C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\About.baml
+C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\Options.g.cs
+C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\Options.baml

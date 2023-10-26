@@ -25,6 +25,7 @@ namespace File_Manager
     {
         public string directory = @"D:\";
         public StringBuilder s = new StringBuilder();
+        public List<string> d = new List<string>(6);
 
         public MainWindow()
         {
@@ -79,14 +80,20 @@ namespace File_Manager
                     Items();
                 }
             }
-            catch { Exception ex; }
+            catch (Exception)
+            { 
+            
+            }
         }
 
         private void Back_Click(object sender, RoutedEventArgs e)
         {
             try
             {
-                if(directory.EndsWith("\\"))
+                if (d.Count == 6)
+                    d.RemoveAt(d.Count - 1);
+                d.Add(directory);
+                if (directory.EndsWith("\\"))
                 {
                     directory = directory.Remove(directory.Length - 1);
                 }
@@ -99,7 +106,10 @@ namespace File_Manager
                 files.Items.Clear();
                 Items();
             }
-            catch (Exception) { }
+            catch (Exception) 
+            {
+
+            }
         }
 
         private void TextBox_KeyDown(object sender, KeyEventArgs e)
@@ -140,6 +150,32 @@ namespace File_Manager
             opd.Filter = "";
             opd.Title = "Путь";
             opd.ShowDialog();
+        }
+
+        private void About_Click(object sender, RoutedEventArgs e)
+        {
+            About about = new About();
+            about.Show();
+        }
+
+        private void Options_Click(object sender, RoutedEventArgs e)
+        {
+            Options options = new Options();
+            options.Show();
+        }
+
+        private void Forward_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                directory = d.ElementAt(0);
+                files.Items.Clear();
+                Items();
+            }
+            catch (Exception)
+            {
+
+            }
         }
     }
 }
