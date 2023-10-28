@@ -14,7 +14,55 @@
                     <TextBox x:Name="path" HorizontalAlignment="Left" Height="21" Margin="66,10,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="601" TextChanged="TextBox_TextChanged" KeyDown="TextBox_KeyDown"/>
                     <Label x:Name="Путь" Content="Путь:" HorizontalAlignment="Left" Margin="10,5,0,0" VerticalAlignment="Top"/>
                     <Button x:Name="Обзор" Content="Обзор" HorizontalAlignment="Left" Margin="684,11,0,0" VerticalAlignment="Top" Width="80" Click="Обзор_Click"/>
-                    <ListBox x:Name="files" HorizontalAlignment="Center" Height="241" Margin="0,64,0,0" VerticalAlignment="Top" Width="754" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="files_MouseDoubleClick"/>
+                    <ListBox x:Name="files" HorizontalAlignment="Center" Height="241" Margin="0,64,0,0" VerticalAlignment="Top" Width="754" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="files_MouseDoubleClick">
+                        <ListBox.ItemContainerStyle>
+                            <Style TargetType="ListBoxItem">
+                                <Setter x:Name="contextmenu" Property="ContextMenu">
+                                    <Setter.Value>
+                                        <ContextMenu>
+                                            <MenuItem x:Name="Copy" Header="Копировать">
+                                                <MenuItem.Style>
+                                                    <Style TargetType="MenuItem">
+                                                        <EventSetter Event="Click" Handler="Copy_Click"/>
+                                                    </Style>
+                                                </MenuItem.Style>
+                                            </MenuItem>
+                                            <MenuItem x:Name="Paste" Header="Вставить">
+                                                <MenuItem.Style>
+                                                    <Style TargetType="MenuItem">
+                                                        <EventSetter Event="Click" Handler="Paste_Click"/>
+                                                    </Style>
+                                                </MenuItem.Style>
+                                            </MenuItem>
+                                            <MenuItem x:Name="Rename" Header="Переименовать">
+                                                <MenuItem.Style>
+                                                    <Style TargetType="MenuItem">
+                                                        <EventSetter Event="Click" Handler="Rename_Click"/>
+                                                    </Style>
+                                                </MenuItem.Style>
+                                            </MenuItem>
+                                            <MenuItem x:Name="Create" Header="Создать">
+                                                <MenuItem x:Name="Txt" Header="Текстовый документ">
+                                                    <MenuItem.Style>
+                                                    <Style TargetType="MenuItem">
+                                                        <EventSetter Event="Click" Handler="Create_Click" />
+                                                    </Style>
+                                                </MenuItem.Style>
+                                                </MenuItem>
+                                            </MenuItem>
+                                            <MenuItem x:Name="Delete" Header="Удалить">
+                                                <MenuItem.Style>
+                                                    <Style TargetType="MenuItem">
+                                                        <EventSetter Event="Click" Handler="Delete_Click" />
+                                                    </Style>
+                                                </MenuItem.Style>
+                                            </MenuItem>
+                                        </ContextMenu>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListBox.ItemContainerStyle>
+                    </ListBox>
                     <Button x:Name="Back" Content="Назад" HorizontalAlignment="Left" Height="18" Margin="48,41,0,0" VerticalAlignment="Top" Width="48" Click="Back_Click"/>
                     <Button x:Name="Forward" Content="Вперед" HorizontalAlignment="Left" Margin="110,41,0,0" VerticalAlignment="Top" Height="18" Width="50" Click="Forward_Click"/>
                 </Grid>
@@ -22,20 +70,39 @@
             <TabItem x:Name="DF2" Header="TabItem">
                 <Grid Background="#FFE5E5E5">
                     <Grid Background="#FFE5E5E5">
-                        <TextBox x:Name="path1" HorizontalAlignment="Left" Height="21" Margin="66,10,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="601" TextChanged="TextBox_TextChanged" KeyDown="TextBox_KeyDown"/>
-                        <Label x:Name="Путь1" Content="Путь:" HorizontalAlignment="Left" Margin="10,5,0,0" VerticalAlignment="Top"/>
-                        <Button x:Name="Обзор1" Content="Обзор" HorizontalAlignment="Left" Margin="684,11,0,0" VerticalAlignment="Top" Width="80" Click="Обзор_Click"/>
-                        <ListBox x:Name="files1" HorizontalAlignment="Center" Height="241" Margin="0,64,0,0" VerticalAlignment="Top" Width="754" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="files_MouseDoubleClick"/>
-                        <Button x:Name="Back1" Content="Назад" HorizontalAlignment="Left" Height="18" Margin="48,41,0,0" VerticalAlignment="Top" Width="48" Click="Back_Click"/>
-                        <Button x:Name="Forward1" Content="Вперед" HorizontalAlignment="Left" Margin="110,41,0,0" VerticalAlignment="Top" Height="18" Width="50" Click="Forward_Click"/>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="19*"/>
+                            <ColumnDefinition Width="229*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="path1" HorizontalAlignment="Left" Height="21" Margin="36,10,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="601" TextChanged="TextBox_TextChanged" KeyDown="TextBox_KeyDown" Grid.Column="1" Grid.ColumnSpan="2"/>
+                        <Label x:Name="Путь1" Content="Путь:" HorizontalAlignment="Left" Margin="10,5,0,0" VerticalAlignment="Top" Grid.ColumnSpan="2"/>
+                        <Button x:Name="Обзор1" Content="Обзор" HorizontalAlignment="Left" Margin="597,11,0,0" VerticalAlignment="Top" Width="80" Click="Обзор_Click" Grid.Column="2"/>
+                        <ListBox x:Name="files1" HorizontalAlignment="Left" Height="272" Margin="21,64,0,0" VerticalAlignment="Top" Width="732" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="files_MouseDoubleClick" MouseDown="files1_MouseDown" Grid.ColumnSpan="3">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="ContextMenu">
+                                        <Setter.Value>
+                                            <ContextMenu>
+                                                <MenuItem Header="Добавить"></MenuItem>
+                                                <MenuItem Header="Изменить"></MenuItem>
+                                                <MenuItem Header="Удалить"></MenuItem>
+                                            </ContextMenu>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                        </ListBox>
+                        <Button x:Name="Back1" Content="Назад" HorizontalAlignment="Left" Height="18" Margin="18,41,0,0" VerticalAlignment="Top" Width="48" Click="Back_Click" Grid.Column="1" Grid.ColumnSpan="2"/>
+                        <Button x:Name="Forward1" Content="Вперед" HorizontalAlignment="Left" Margin="23,41,0,0" VerticalAlignment="Top" Height="18" Width="50" Click="Forward_Click" Grid.Column="2"/>
                     </Grid>
                 </Grid>
             </TabItem>
         </TabControl>
         <Menu x:Name="MainMenu" d:IsMainMenu="True" Height="22" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5">
-            <MenuItem x:Name="Menu" Header="Меню" Click="MenuItem_Click" >
-                <Button x:Name="Options" Content="Параметры" Click="Options_Click" />
-                <Button/>
+            <MenuItem x:Name="Menu" Header="Меню">
+                <MenuItem x:Name="Options" Header="Параметры" Click="Options_Click" />
+                <MenuItem/>
             </MenuItem>
             <MenuItem x:Name="About" Header="О программе" Click="About_Click"/>
         </Menu>

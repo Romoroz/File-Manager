@@ -33,11 +33,23 @@ namespace File_Manager
             Items();
         }
 
-        
+        public List<string> ext = new List<string>
+        {
+            ".exe",
+            ".bin",
+            ".txt",
+            ".docx",
+            ".doc",
+            ".png",
+            ".mp3",
+            ".jpeg",
+            ".jpg",
+            ".gif"
+        };
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-
+            
         }
 
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -45,10 +57,6 @@ namespace File_Manager
 
         }
 
-        private void MenuItem_Click(object sender, RoutedEventArgs e)
-        {
-
-        }
 
         private void TextBox_TextChanged(object sender, TextChangedEventArgs e)
         {
@@ -69,20 +77,17 @@ namespace File_Manager
         {
             try
             {
-                if(files.SelectedItem.ToString().EndsWith("."))
+                if(ext.Contains(files.SelectedItem.ToString().Remove(0, files.SelectedItem.ToString().LastIndexOf("."))))
                 {
                     Process.Start(new ProcessStartInfo() { FileName = files.SelectedItem.ToString(), UseShellExecute = true });
                 }
-                else 
-                {
-                    directory = files.SelectedItem.ToString();
-                    files.Items.Clear();
-                    Items();
-                }
+                    
             }
             catch (Exception)
-            { 
-            
+            {
+                directory = files.SelectedItem.ToString();
+                files.Items.Clear();
+                Items();
             }
         }
 
@@ -176,6 +181,45 @@ namespace File_Manager
             {
 
             }
+        }
+
+        private void files1_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            
+
+        }
+
+        private void Paste_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Text 2");
+        }
+
+        private void Copy_Click(object sender, RoutedEventArgs e)
+        {
+            //File.Copy(files.SelectedItem);
+            MessageBox.Show("Text 1");
+        }
+
+        private void Rename_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Text 3");
+        }
+
+        private void Delete_Click(object sender, RoutedEventArgs e)
+        {
+            if (MessageBox.Show("Вы действительно хотите удалить файл/папку?", "Удалить", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
+            {
+                File.Delete(files.SelectedItem.ToString());
+                files.Items.Clear();
+                Items();
+            }
+        }
+
+        private void Create_Click(object sender, RoutedEventArgs e)
+        {
+            File.Create(directory + "text.txt");
+            files.Items.Clear();
+            Items();
         }
     }
 }
