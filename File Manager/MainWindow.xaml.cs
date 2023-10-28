@@ -26,6 +26,9 @@ namespace File_Manager
         public string directory = @"D:\";
         public StringBuilder s = new StringBuilder();
         public List<string> d = new List<string>(6);
+        public string file = "";
+        public bool Window = false;
+
 
         public MainWindow()
         {
@@ -85,7 +88,7 @@ namespace File_Manager
             }
             catch (Exception)
             {
-                directory = files.SelectedItem.ToString();
+                directory = (string)files.SelectedItem;
                 files.Items.Clear();
                 Items();
             }
@@ -117,7 +120,7 @@ namespace File_Manager
             }
         }
 
-        private void TextBox_KeyDown(object sender, KeyEventArgs e)
+        private void Path_KeyDown(object sender, KeyEventArgs e)
         {
             if(e.Key == Key.Enter)
             {
@@ -159,8 +162,21 @@ namespace File_Manager
 
         private void About_Click(object sender, RoutedEventArgs e)
         {
-            About about = new About();
-            about.Show();
+            About? about = null;
+            try
+            {
+                if (about.IsLoaded == false)
+                {
+                    about = new About();
+                    about.Show();
+                }
+            }
+            catch(Exception)
+            {
+                about = new About();
+                about.Show();
+            }
+
         }
 
         private void Options_Click(object sender, RoutedEventArgs e)
@@ -183,33 +199,37 @@ namespace File_Manager
             }
         }
 
-        private void files1_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            
-
-        }
-
         private void Paste_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Text 2");
+            try
+            {
+                File.Copy(file, directory + @"\" + file.Remove(0, file.LastIndexOf("\\")));
+                files.Items.Clear();
+                Items();
+            }
+            catch(Exception)
+            {
+                File.Copy(file, directory + @"\" + file.Remove(0, file.LastIndexOf("\\")) + " - копия");
+                files.Items.Clear();
+                Items();
+            }
         }
 
         private void Copy_Click(object sender, RoutedEventArgs e)
         {
-            //File.Copy(files.SelectedItem);
-            MessageBox.Show("Text 1");
+            file = (string)files.SelectedItem;
         }
 
         private void Rename_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Text 3");
+            //File.Move((string)files.SelectedItem, );
         }
 
         private void Delete_Click(object sender, RoutedEventArgs e)
         {
             if (MessageBox.Show("Вы действительно хотите удалить файл/папку?", "Удалить", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
             {
-                File.Delete(files.SelectedItem.ToString());
+                File.Delete((string)files.SelectedItem);
                 files.Items.Clear();
                 Items();
             }
