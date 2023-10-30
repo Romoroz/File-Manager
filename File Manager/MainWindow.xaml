@@ -25,6 +25,13 @@
                                 <Setter x:Name="contextmenu" Property="ContextMenu">
                                     <Setter.Value>
                                         <ContextMenu>
+                                            <MenuItem x:Name="View" Header="Вид">
+                                                <MenuItem.Style>
+                                                    <Style TargetType="MenuItem">
+                                                        <EventSetter Event="Click" Handler="View_Click"/>
+                                                    </Style>
+                                                </MenuItem.Style>
+                                            </MenuItem>
                                             <MenuItem x:Name="Copy" Header="Копировать">
                                                 <MenuItem.Style>
                                                     <Style TargetType="MenuItem">
@@ -70,6 +77,7 @@
                     </ListBox>
                     <Button x:Name="Back" Content="Назад" HorizontalAlignment="Left" Height="18" Margin="48,41,0,0" VerticalAlignment="Top" Width="48" Click="Back_Click"/>
                     <Button x:Name="Forward" Content="Вперед" HorizontalAlignment="Left" Margin="110,41,0,0" VerticalAlignment="Top" Height="18" Width="50" Click="Forward_Click"/>
+                    <Button x:Name="Up" Content="Вверх" HorizontalAlignment="Left" Margin="180,41,0,0" VerticalAlignment="Top" Height="18" Width="50" Click="Up_Click"/>
                 </Grid>
             </TabItem>
             <TabItem x:Name="DF2" Header="TabItem">

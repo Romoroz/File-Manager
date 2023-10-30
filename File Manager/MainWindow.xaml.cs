@@ -152,12 +152,17 @@ namespace File_Manager
 
         private void Обзор_Click(object sender, RoutedEventArgs e)
         {
-            OpenFileDialog opd = new OpenFileDialog();
-            opd.Multiselect = false;
-            opd.InitialDirectory = directory;
-            opd.Filter = "";
-            opd.Title = "Путь";
-            opd.ShowDialog();
+            using (var dialog = new System.Windows.Forms.FolderBrowserDialog())
+            {
+                dialog.InitialDirectory = path.Text;
+                if(dialog.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+                {
+                    path.Text = dialog.SelectedPath;
+                }
+                files.Items.Clear();
+                directory = path.Text;
+                Items();
+            }
         }
 
         private void About_Click(object sender, RoutedEventArgs e)
@@ -240,6 +245,16 @@ namespace File_Manager
             File.Create(directory + "text.txt");
             files.Items.Clear();
             Items();
+        }
+
+        private void Up_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void View_Click(object sender, RoutedEventArgs e)
+        {
+
         }
     }
 }
