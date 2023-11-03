@@ -40,6 +40,13 @@
                                                     </Style>
                                                 </MenuItem.Style>
                                             </MenuItem>
+                                            <MenuItem x:Name="Cut" Header="Вырезать">
+                                                <MenuItem.Style>
+                                                    <Style TargetType="MenuItem">
+                                                        <EventSetter Event="Click" Handler="Cut_Click"/>
+                                                    </Style>
+                                                </MenuItem.Style>
+                                            </MenuItem>
                                             <MenuItem x:Name="Paste" Header="Вставить">
                                                 <MenuItem.Style>
                                                     <Style TargetType="MenuItem">

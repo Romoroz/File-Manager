@@ -270,6 +270,13 @@ namespace File_Manager
             file = (string)files.SelectedItem;
         }
 
+        private void Cut_Click(object sender, RoutedEventArgs e)
+        {
+            file = (string)files.SelectedItem;
+            Brush b = new SolidColorBrush(Colors.Black);
+            //files.SelectedItem.BorderBrush = b;
+        }
+
         private void Rename_Click(object sender, RoutedEventArgs e)
         {
             //File.Move((string)files.SelectedItem, );
@@ -322,6 +329,7 @@ namespace File_Manager
                 {
                     Forward.IsEnabled = false;
                 }
+                numspage();
             }
             catch (Exception)
             {
