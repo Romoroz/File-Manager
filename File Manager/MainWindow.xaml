@@ -7,7 +7,7 @@
         xmlns:VisualBasic="clr-namespace:Microsoft.VisualBasic;assembly=Microsoft.VisualBasic.Core" xmlns:System="clr-namespace:System;assembly=System.Runtime" x:Name="File_Manager1" x:Class="File_Manager.MainWindow"
         mc:Ignorable="d"
         Title="File Manager" Height="450" Width="800">
-    <Grid x:Name="File_Manager">
+    <Grid x:Name="File_Manager" Loaded="File_Manager_Loaded">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="282*"/>
             <ColumnDefinition Width="53*"/>

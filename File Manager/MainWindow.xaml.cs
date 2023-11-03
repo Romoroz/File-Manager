@@ -28,6 +28,7 @@ namespace File_Manager
         public List<string> d = new List<string>(6);
         public string file = "";
         public bool Window = false;
+        int numpage = 0;
 
 
         public MainWindow()
@@ -84,13 +85,22 @@ namespace File_Manager
                 {
                     Process.Start(new ProcessStartInfo() { FileName = files.SelectedItem.ToString(), UseShellExecute = true });
                 }
-                    
             }
             catch (Exception)
             {
+                if (d.Count == 6)
+                {
+                    d.RemoveAt(d.Count - 1);
+                }
                 directory = (string)files.SelectedItem;
+                d.Add(directory);
+                numspage();
                 files.Items.Clear();
                 Items();
+                if (Back.IsEnabled == false)
+                {
+                    Back.IsEnabled = true;
+                }
             }
         }
 
@@ -98,21 +108,22 @@ namespace File_Manager
         {
             try
             {
-                if (d.Count == 6)
-                    d.RemoveAt(d.Count - 1);
-                d.Add(directory);
-                if (directory.EndsWith("\\"))
+                if (d.Count >= 1)
                 {
-                    directory = directory.Remove(directory.Length - 1);
+                    Back.IsEnabled = true;
                 }
-                else if(directory.EndsWith(@"\"))
+                if(numpage == 1)
                 {
-                    directory = directory.Remove(directory.Length);
+                    Back.IsEnabled = false;
                 }
-                int num = directory.LastIndexOf("\\") + 1;
-                directory = directory.Substring(0, num);
+                numpage--;
+                directory = d[numpage];
                 files.Items.Clear();
                 Items();
+                if (Forward.IsEnabled == false)
+                {
+                    Forward.IsEnabled = true;
+                }
             }
             catch (Exception) 
             {
@@ -126,9 +137,19 @@ namespace File_Manager
             {
                 try
                 {
+                    if (d.Count == 6)
+                    {
+                        d.RemoveAt(d.Count - 1);
+                    }
                     files.Items.Clear();
                     directory = path.Text;
+                    d.Add(directory);
+                    numspage();
                     Items();
+                    if (Back.IsEnabled == false)
+                    {
+                        Back.IsEnabled = true;
+                    }
                 }
                 catch(Exception)
                 {
@@ -159,9 +180,15 @@ namespace File_Manager
                 {
                     path.Text = dialog.SelectedPath;
                 }
+                if (d.Count == 6)
+                {
+                    d.RemoveAt(d.Count - 1);
+                }
                 files.Items.Clear();
                 directory = path.Text;
+                d.Add(directory);
                 Items();
+                numspage();
             }
         }
 
@@ -194,9 +221,18 @@ namespace File_Manager
         {
             try
             {
-                directory = d.ElementAt(0);
+                if (numpage == 4 || numpage == d.Count - 1)
+                {
+                    Forward.IsEnabled = false;
+                }
+                numpage++;
+                directory = d[numpage];
                 files.Items.Clear();
                 Items();
+                if (Back.IsEnabled == false)
+                {
+                    Back.IsEnabled = true;
+                }  
             }
             catch (Exception)
             {
@@ -249,12 +285,56 @@ namespace File_Manager
 
         private void Up_Click(object sender, RoutedEventArgs e)
         {
+            try
+            {
+                if (d.Count == 6)
+                    d.RemoveAt(d.Count - 1);
+                d.Add(directory);
+                if (directory.EndsWith("\\"))
+                {
+                    directory = directory.Remove(directory.Length - 1);
+                }
+                else if (directory.EndsWith(@"\"))
+                {
+                    directory = directory.Remove(directory.Length);
+                }
+                int num = directory.LastIndexOf("\\") + 1;
+                directory = directory.Substring(0, num);
+                files.Items.Clear();
+                Items();
+                if (Back.IsEnabled == false)
+                {
+                    Back.IsEnabled = true;
+                }
+                if (Forward.IsEnabled == true)
+                {
+                    Forward.IsEnabled = false;
+                }
+            }
+            catch (Exception)
+            {
 
+            }
         }
 
         private void View_Click(object sender, RoutedEventArgs e)
         {
 
+        }
+
+        private void File_Manager_Loaded(object sender, RoutedEventArgs e)
+        {
+            Back.IsEnabled = false;
+            Forward.IsEnabled = false;
+            d.Add(directory);
+        }
+
+        private void numspage()
+        {
+            if(d.Count!=6)
+            {
+                numpage++;
+            }
         }
     }
 }
