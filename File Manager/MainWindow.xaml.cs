@@ -194,27 +194,32 @@ namespace File_Manager
 
         private void About_Click(object sender, RoutedEventArgs e)
         {
-            About? about = null;
             try
             {
-                if (about.IsLoaded == false)
+                About about = new About(); 
+                About.IsEnabled = false;
+                if(about.ShowDialog() == !about.IsEnabled)
                 {
-                    about = new About();
-                    about.Show();
+                    About.IsEnabled = true;
                 }
             }
             catch(Exception)
             {
-                about = new About();
-                about.Show();
-            }
 
+            }
         }
 
         private void Options_Click(object sender, RoutedEventArgs e)
-        {
-            Options options = new Options();
-            options.Show();
+        {         
+            try
+            {
+                Options options = new Options();
+                options.ShowDialog();
+            }
+            catch (Exception)
+            {
+
+            }
         }
 
         private void Forward_Click(object sender, RoutedEventArgs e)

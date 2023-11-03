@@ -11,11 +11,14 @@
             <ColumnDefinition Width="311*"/>
             <ColumnDefinition Width="35*"/>
         </Grid.ColumnDefinitions>
-        <Label Content="Сделал: Кобяк Павел Константинович" HorizontalAlignment="Left" Margin="76,107,0,0" VerticalAlignment="Top" Height="30" Width="224"/>
-        <Label Content="ПГУ 2023 г." HorizontalAlignment="Left" VerticalAlignment="Top" Height="30" Width="73" Margin="170,137,0,0"/>
-        <Label Content="Группа: 21-ИТзс " HorizontalAlignment="Left" Margin="76,75,0,0" VerticalAlignment="Top" Height="27" Width="224"/>
-        <Label Content="Дисциплина: Системное программирование " HorizontalAlignment="Left" Margin="76,43,0,0" VerticalAlignment="Top" Height="27" Width="304"/>
-        <Label Content="Файловый менеджер" HorizontalAlignment="Left" Margin="147,0,0,0" VerticalAlignment="Top" Height="27" Width="129"/>
+        <Label Content="Сделал:" HorizontalAlignment="Left" Margin="38,109,0,0" VerticalAlignment="Top" Height="30" Width="74" FontFamily="Arial Black"/>
+        <Label Content="ПГУ 2023 г." HorizontalAlignment="Left" VerticalAlignment="Top" Height="30" Width="73" Margin="168,158,0,0" FontFamily="Arial Black"/>
+        <Label Content="Группа: " HorizontalAlignment="Left" Margin="38,76,0,0" VerticalAlignment="Top" Height="27" Width="90" FontFamily="Arial Black"/>
+        <Label Content="Дисциплина:  " HorizontalAlignment="Left" Margin="38,44,0,0" VerticalAlignment="Top" Height="27" Width="103" FontFamily="Arial Black"/>
+        <Label x:Name="Theme" Content="Файловый менеджер" HorizontalAlignment="Left" Margin="132,10,0,0" VerticalAlignment="Top" Height="27" Width="159" FontFamily="Arial Black" FontWeight="Bold"/>
+        <Label Content="Системное программирование" HorizontalAlignment="Left" Margin="146,42,0,0" VerticalAlignment="Top" Height="26" Width="190"/>
+        <Label Content="21-ИТзс" HorizontalAlignment="Left" Margin="146,73,0,0" VerticalAlignment="Top" Height="27" Width="224"/>
+        <Label Content="Кобяк Павел Константинович" HorizontalAlignment="Left" Margin="146,106,0,0" VerticalAlignment="Top" Height="30" Width="224"/>
 
     </Grid>
 </Window>
