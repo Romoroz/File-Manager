@@ -344,5 +344,14 @@ namespace File_Manager
                 numpage++;
             }
         }
+
+        private void Grid_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+
+        }
+
+        private void File_Manager1_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+        }
     }
 }

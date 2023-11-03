@@ -6,20 +6,21 @@
         xmlns:local="clr-namespace:File_Manager"
         xmlns:VisualBasic="clr-namespace:Microsoft.VisualBasic;assembly=Microsoft.VisualBasic.Core" xmlns:System="clr-namespace:System;assembly=System.Runtime" x:Name="File_Manager1" x:Class="File_Manager.MainWindow"
         mc:Ignorable="d"
-        Title="File Manager" Height="476" Width="817">
+        Title="File Manager" Height="476" Width="817" SizeChanged="File_Manager1_SizeChanged">
     <Grid x:Name="File_Manager" Loaded="File_Manager_Loaded">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="282*"/>
-            <ColumnDefinition Width="53*"/>
-            <ColumnDefinition Width="465*"/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
-        <TabControl x:Name="Tabs" HorizontalAlignment="Left" Height="364" Margin="10,60,0,0" VerticalAlignment="Top" Width="780" SelectionChanged="TabControl_SelectionChanged" Grid.ColumnSpan="3">
+        <TabControl x:Name="Tabs" MinHeight="364" MaxHeight="1200" Margin="5,30,5,30" MinWidth="780" MaxWidth="1000" SelectionChanged="TabControl_SelectionChanged">
             <TabItem x:Name="DF" Header="Вкладка 1">
-                <Grid Background="#FFE5E5E5">
+                <Grid x:Name="explorer" Background="#FFE5E5E5" SizeChanged="Grid_SizeChanged">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition/>
+                    </Grid.ColumnDefinitions>
                     <TextBox x:Name="path" HorizontalAlignment="Left" Height="21" Margin="66,10,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="601" TextChanged="TextBox_TextChanged" KeyDown="Path_KeyDown"/>
                     <Label x:Name="Путь" Content="Путь:" HorizontalAlignment="Left" Margin="10,5,0,0" VerticalAlignment="Top"/>
                     <Button x:Name="Обзор" Content="Обзор" HorizontalAlignment="Left" Margin="684,11,0,0" VerticalAlignment="Top" Width="80" Click="Обзор_Click"/>
-                    <ListBox x:Name="files" HorizontalAlignment="Center" Height="241" Margin="0,64,0,0" VerticalAlignment="Top" Width="754" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="files_MouseDoubleClick">
+                    <ListBox x:Name="files" Margin="10,64,10,10" d:ItemsSource="{d:SampleData ItemCount=5}" MouseDoubleClick="files_MouseDoubleClick">
                         <ListBox.ItemContainerStyle>
                             <Style TargetType="ListBoxItem">
                                 <Setter x:Name="contextmenu" Property="ContextMenu">
@@ -112,7 +113,7 @@
                 </Grid>
             </TabItem>
         </TabControl>
-        <Menu x:Name="MainMenu" d:IsMainMenu="True" Height="22" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5" Grid.ColumnSpan="3">
+        <Menu x:Name="MainMenu" d:IsMainMenu="True" Height="22" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5">
             <MenuItem x:Name="Menu" Header="Меню">
                 <MenuItem x:Name="Options" Header="Параметры" Click="Options_Click" />
                 <MenuItem/>
