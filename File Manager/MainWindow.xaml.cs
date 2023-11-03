@@ -221,7 +221,7 @@ namespace File_Manager
         {
             try
             {
-                if (numpage == 4 || numpage == d.Count - 1)
+                if (numpage == 4 || numpage == d.Count - 1 || numpage == d.Count)
                 {
                     Forward.IsEnabled = false;
                 }
