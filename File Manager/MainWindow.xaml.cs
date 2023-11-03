@@ -221,11 +221,11 @@ namespace File_Manager
         {
             try
             {
-                if (numpage == 4 || numpage == d.Count - 1 || numpage == d.Count)
+                numpage++;
+                if (numpage == d.Count - 1 || numpage == d.Count)
                 {
                     Forward.IsEnabled = false;
                 }
-                numpage++;
                 directory = d[numpage];
                 files.Items.Clear();
                 Items();
@@ -288,7 +288,10 @@ namespace File_Manager
             try
             {
                 if (d.Count == 6)
+                {
                     d.RemoveAt(d.Count - 1);
+                    numpage = 5;
+                }
                 d.Add(directory);
                 if (directory.EndsWith("\\"))
                 {
