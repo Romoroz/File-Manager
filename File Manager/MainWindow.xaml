@@ -11,7 +11,7 @@
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
         </Grid.ColumnDefinitions>
-        <TabControl x:Name="Tabs" MinHeight="364" MaxHeight="1200" Margin="5,30,5,30" MinWidth="780" MaxWidth="1000" SelectionChanged="TabControl_SelectionChanged">
+        <TabControl x:Name="Tabs" MinHeight="364" MaxHeight="2000" Margin="5,30,5,10" MinWidth="780" MaxWidth="2000" SelectionChanged="TabControl_SelectionChanged">
             <TabItem x:Name="DF" Header="Вкладка 1">
                 <Grid x:Name="explorer" Background="#FFE5E5E5" SizeChanged="Grid_SizeChanged">
                     <Grid.ColumnDefinitions>

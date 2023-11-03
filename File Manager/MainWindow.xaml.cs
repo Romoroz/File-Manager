@@ -180,6 +180,10 @@ namespace File_Manager
                 {
                     path.Text = dialog.SelectedPath;
                 }
+                if (Back.IsEnabled == false)
+                {
+                    Back.IsEnabled = true;
+                }
                 if (d.Count == 6)
                 {
                     d.RemoveAt(d.Count - 1);
