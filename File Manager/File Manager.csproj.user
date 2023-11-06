@@ -13,6 +13,9 @@
     <Compile Update="Options.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Update="Rename.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Page Update="About.xaml">
@@ -22,6 +25,9 @@
       <SubType>Designer</SubType>
     </Page>
     <Page Update="Options.xaml">
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Update="Rename.xaml">
       <SubType>Designer</SubType>
     </Page>
   </ItemGroup>

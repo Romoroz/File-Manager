@@ -22,3 +22,5 @@ C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\A
 C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\About.baml
 C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\Options.g.cs
 C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\Options.baml
+C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\Rename.g.cs
+C:\Users\kobia\source\repos\File Manager\File Manager\obj\Debug\net6.0-windows\Rename.baml

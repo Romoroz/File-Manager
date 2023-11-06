@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Ribbon.Primitives;
 using System.Windows.Data;
 using System.Windows.Documents;
 using System.Windows.Input;
@@ -273,13 +274,35 @@ namespace File_Manager
         private void Cut_Click(object sender, RoutedEventArgs e)
         {
             file = (string)files.SelectedItem;
-            Brush b = new SolidColorBrush(Colors.Black);
-            //files.SelectedItem.BorderBrush = b;
+            ListBoxItem item = new ListBoxItem();
+            item.Content = file;
+            item.Foreground = Brushes.Gray;
+            int index = files.SelectedIndex;
+            files.Items.RemoveAt(index);
+            files.Items.Insert(index, item);
         }
 
         private void Rename_Click(object sender, RoutedEventArgs e)
         {
-            //File.Move((string)files.SelectedItem, );
+            string name = (string) files.SelectedItem;
+            int num = name.LastIndexOf("\\") + 1;
+            name = name.Remove(0, num);
+            Rename rnm = new Rename(name);
+            try
+            {
+                rnm.ShowDialog();
+                if (!rnm.DialogResult.HasValue)
+                {
+                    name = (string)files.SelectedItem;
+                    File.Move(name, name.Substring(0, num) + rnm.name);
+                    files.Items.Clear();
+                    Items();
+                }
+            } 
+            catch (Exception)
+            { 
+            
+            }
         }
 
         private void Delete_Click(object sender, RoutedEventArgs e)
