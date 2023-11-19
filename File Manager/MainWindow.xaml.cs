@@ -1,9 +1,12 @@
 ﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -22,12 +25,15 @@ namespace File_Manager
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
+    /// 
+
     public partial class MainWindow : Window
     {
         public string directory = @"D:\";
         public StringBuilder s = new StringBuilder();
         public List<string> d = new List<string>(6);
-        public string file = "";
+        private ItemModel file = new ItemModel("", null);
+        public List<string> DFitem = new List<string>();
         public bool Window = false;
         int numpage = 0;
 
@@ -35,6 +41,7 @@ namespace File_Manager
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = this;
             Items();
         }
 
@@ -49,12 +56,14 @@ namespace File_Manager
             ".mp3",
             ".jpeg",
             ".jpg",
-            ".gif"
+            ".gif",
+            ".ico",
+            ".avi",
+            ".mpeg4"
         };
 
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-            
         }
 
         private void TabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -82,9 +91,9 @@ namespace File_Manager
         {
             try
             {
-                if(ext.Contains(files.SelectedItem.ToString().Remove(0, files.SelectedItem.ToString().LastIndexOf("."))))
+                if(ext.Contains(DFitem.ElementAt(files.SelectedIndex).Remove(0, DFitem.ElementAt(files.SelectedIndex).LastIndexOf("."))))
                 {
-                    Process.Start(new ProcessStartInfo() { FileName = files.SelectedItem.ToString(), UseShellExecute = true });
+                    Process.Start(new ProcessStartInfo() { FileName = DFitem.ElementAt(files.SelectedIndex), UseShellExecute = true });
                 }
             }
             catch (Exception)
@@ -93,10 +102,11 @@ namespace File_Manager
                 {
                     d.RemoveAt(d.Count - 1);
                 }
-                directory = (string)files.SelectedItem;
+                directory = DFitem.ElementAt(files.SelectedIndex);
                 d.Add(directory);
                 numspage();
                 files.Items.Clear();
+                DFitem.Clear();
                 Items();
                 if (Back.IsEnabled == false)
                 {
@@ -120,6 +130,7 @@ namespace File_Manager
                 numpage--;
                 directory = d[numpage];
                 files.Items.Clear();
+                DFitem.Clear();
                 Items();
                 if (Forward.IsEnabled == false)
                 {
@@ -143,6 +154,7 @@ namespace File_Manager
                         d.RemoveAt(d.Count - 1);
                     }
                     files.Items.Clear();
+                    DFitem.Clear();
                     directory = path.Text;
                     d.Add(directory);
                     numspage();
@@ -163,11 +175,39 @@ namespace File_Manager
         {
             foreach (var item in Directory.GetDirectories(directory))
             {
-                files.Items.Add(item.ToString());
+                ImageSource? imageSource = null;
+
+                FileInfo fileInfo = new FileInfo(item);
+                Bitmap source =  new Bitmap("C:\\Users\\kobia\\Downloads\\folder.png");
+                if (source != null)
+                {
+                    using (var bmp = new Bitmap("C:\\Users\\kobia\\Downloads\\folder.png"))
+                    {
+                        var stream = new MemoryStream();
+                        bmp.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+                        imageSource = BitmapFrame.Create(stream);
+                    }
+                }
+                DFitem.Add(fileInfo.FullName);
+                files.Items.Add(new ItemModel(fileInfo.Name, imageSource));
             }
             foreach (var item in Directory.GetFiles(directory))
             {
-                files.Items.Add(item.ToString());
+                ImageSource? imageSource = null;
+
+                FileInfo fileInfo = new FileInfo(item);
+                Icon? icon = System.Drawing.Icon.ExtractAssociatedIcon(fileInfo.FullName);
+                if (icon != null)
+                {
+                    using (var bmp = icon.ToBitmap())
+                    {
+                        var stream = new MemoryStream();
+                        bmp.Save(stream, System.Drawing.Imaging.ImageFormat.Png);
+                        imageSource = BitmapFrame.Create(stream);
+                    }
+                }
+                DFitem.Add(fileInfo.FullName);
+                files.Items.Add(new ItemModel(fileInfo.Name, imageSource));
             }
             path.Text = directory;
         }
@@ -190,6 +230,7 @@ namespace File_Manager
                     d.RemoveAt(d.Count - 1);
                 }
                 files.Items.Clear();
+                DFitem.Clear();
                 directory = path.Text;
                 d.Add(directory);
                 Items();
@@ -238,6 +279,7 @@ namespace File_Manager
                 }
                 directory = d[numpage];
                 files.Items.Clear();
+                DFitem.Clear();
                 Items();
                 if (Back.IsEnabled == false)
                 {
@@ -254,54 +296,77 @@ namespace File_Manager
         {
             try
             {
-                File.Copy(file, directory + @"\" + file.Remove(0, file.LastIndexOf("\\")));
+                if (ext.Contains(file.Name.Remove(0, file.Name.LastIndexOf("."))))
+                {
+                    File.Copy(DFitem.ElementAt(files.SelectedIndex), directory + @"\" + file.Name);
+                }
+                else
+                {
+                    CopyDir(file.Path + file.Name, directory);
+                }
                 files.Items.Clear();
+                DFitem.Clear();
                 Items();
             }
-            catch(Exception)
+            catch (ArgumentOutOfRangeException) 
             {
-                File.Copy(file, directory + @"\" + file.Remove(0, file.LastIndexOf("\\")) + " - копия");
+                CopyDir(file.Path + file.Name, directory + @"\" + file.Name);
                 files.Items.Clear();
+                DFitem.Clear();
+                Items();
+            }
+            catch (Exception)
+            {
+                File.Copy(DFitem.ElementAt(files.SelectedIndex), directory + @"\" + file.Name + " - копия");
+                files.Items.Clear();
+                DFitem.Clear();
                 Items();
             }
         }
 
         private void Copy_Click(object sender, RoutedEventArgs e)
         {
-            file = (string)files.SelectedItem;
+            file = (ItemModel)files.SelectedItem;
+            file.Path = directory;
         }
 
         private void Cut_Click(object sender, RoutedEventArgs e)
         {
-            file = (string)files.SelectedItem;
+            file = (ItemModel)files.SelectedItem;
+            file.Path = directory;
             ListBoxItem item = new ListBoxItem();
             item.Content = file;
-            item.Foreground = Brushes.Gray;
+            item.Background = System.Windows.Media.Brushes.Gray;
             int index = files.SelectedIndex;
             files.Items.RemoveAt(index);
-            files.Items.Insert(index, item);
+            DFitem.RemoveAt(index);
+            files.Items.Insert(index, new ItemModel((item.Content as ItemModel).Name, (item.Content as ItemModel).Image));
         }
 
         private void Rename_Click(object sender, RoutedEventArgs e)
         {
-            string name = (string) files.SelectedItem;
-            int num = name.LastIndexOf("\\") + 1;
-            name = name.Remove(0, num);
-            Rename rnm = new Rename(name);
-            try
+            if (files.SelectedItems.Count == 1)
             {
-                rnm.ShowDialog();
-                if (!rnm.DialogResult.HasValue)
+                string name = DFitem.ElementAt(files.SelectedIndex);
+                int num = name.LastIndexOf("\\") + 1;
+                name = name.Remove(0, num);
+                Rename rnm = new Rename(name);
+                try
                 {
-                    name = (string)files.SelectedItem;
-                    File.Move(name, name.Substring(0, num) + rnm.name);
-                    files.Items.Clear();
-                    Items();
+                    rnm.ShowDialog();
+                    if (!rnm.DialogResult.HasValue)
+                    {
+                        name = DFitem.ElementAt(files.SelectedIndex);
+                        File.Move(name, name.Substring(0, num) + rnm.name);
+                        files.Items.Clear();
+                        DFitem.Clear();
+                        Items();
+                    }
                 }
-            } 
-            catch (Exception)
-            { 
-            
+                catch (Exception)
+                {
+
+                }
             }
         }
 
@@ -309,9 +374,64 @@ namespace File_Manager
         {
             if (MessageBox.Show("Вы действительно хотите удалить файл/папку?", "Удалить", MessageBoxButton.YesNo, MessageBoxImage.Warning) == MessageBoxResult.Yes)
             {
-                File.Delete((string)files.SelectedItem);
-                files.Items.Clear();
-                Items();
+                try
+                {
+                    if (files.SelectedItems.Count > 1)
+                    {
+                        foreach (var file in files.SelectedItems)
+                        {
+                            if (Directory.Exists(directory + @"\" + (file as ItemModel).Name))
+                            {
+                                if (Directory.GetFiles(DFitem.ElementAt(files.SelectedIndex)).Count() > 0 || Directory.GetDirectories(DFitem.ElementAt(files.SelectedIndex)).Count() > 0)
+                                {
+                                    DelDir(DFitem.ElementAt(files.SelectedIndex));
+                                    DFitem.RemoveAt(DFitem.IndexOf(directory + @"\" + (file as ItemModel).Name));
+                                }
+                                else
+                                {
+                                    Directory.Delete(DFitem.ElementAt(files.SelectedIndex));
+                                    DFitem.RemoveAt(DFitem.IndexOf(directory + @"\" + (file as ItemModel).Name));
+                                }
+                            }
+                            else
+                            {
+                                if (File.Exists(directory + @"\" + (file as ItemModel).Name))
+                                {
+                                    File.Delete(DFitem[DFitem.IndexOf(directory + @"\" + (file as ItemModel).Name)]);
+                                    DFitem.RemoveAt(DFitem.IndexOf(directory + @"\" + (file as ItemModel).Name));
+                                }
+                            }
+                        }
+                    }
+                    else
+                    {
+                        if (Directory.Exists(DFitem.ElementAt(files.SelectedIndex)))
+                        {
+                            if (Directory.GetFiles(DFitem.ElementAt(files.SelectedIndex)).Count() > 0 || Directory.GetDirectories(DFitem.ElementAt(files.SelectedIndex)).Count() > 0)
+                            {
+                                DelDir(DFitem.ElementAt(files.SelectedIndex));
+                            }
+                            else
+                            {
+                                Directory.Delete(DFitem.ElementAt(files.SelectedIndex));
+                            }
+                        }
+                        else 
+                        {
+                            if (File.Exists(DFitem.ElementAt(files.SelectedIndex)))
+                            {
+                                File.Delete(DFitem.ElementAt(files.SelectedIndex));
+                            }
+                        }
+                    }
+                    files.Items.Clear();
+                    DFitem.Clear();
+                    Items();
+                }
+                catch(Exception)
+                {
+
+                }
             }
         }
 
@@ -319,6 +439,7 @@ namespace File_Manager
         {
             File.Create(directory + "text.txt");
             files.Items.Clear();
+            DFitem.Clear();
             Items();
         }
 
@@ -343,6 +464,7 @@ namespace File_Manager
                 int num = directory.LastIndexOf("\\") + 1;
                 directory = directory.Substring(0, num);
                 files.Items.Clear();
+                DFitem.Clear();
                 Items();
                 if (Back.IsEnabled == false)
                 {
@@ -362,7 +484,7 @@ namespace File_Manager
 
         private void View_Click(object sender, RoutedEventArgs e)
         {
-
+   
         }
 
         private void File_Manager_Loaded(object sender, RoutedEventArgs e)
@@ -387,6 +509,30 @@ namespace File_Manager
 
         private void File_Manager1_SizeChanged(object sender, SizeChangedEventArgs e)
         {
+        }
+
+        void CopyDir(string FromDir, string ToDir)
+        {
+            Directory.CreateDirectory(ToDir);
+            foreach (string s in Directory.GetDirectories(FromDir))
+            {
+                CopyDir(s, ToDir + "\\" + System.IO.Path.GetFileName(s));
+            }
+            foreach (string s1 in Directory.GetFiles(FromDir))
+            {
+                string s2 = ToDir + "\\" + System.IO.Path.GetFileName(s1);
+                File.Copy(s1, s2);
+            }
+        }
+
+        void DelDir(string Dir)
+        {
+                foreach (var dirs in Directory.GetDirectories(Dir))
+                    DelDir(dirs);
+                foreach (var file in Directory.GetFiles(Dir))
+                    File.Delete(file);
+                Directory.Delete(Dir);
+
         }
     }
 }

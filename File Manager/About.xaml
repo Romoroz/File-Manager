@@ -19,6 +19,7 @@
         <Label Content="Системное программирование" HorizontalAlignment="Left" Margin="146,42,0,0" VerticalAlignment="Top" Height="26" Width="190"/>
         <Label Content="21-ИТзс" HorizontalAlignment="Left" Margin="146,73,0,0" VerticalAlignment="Top" Height="27" Width="224"/>
         <Label Content="Кобяк Павел Константинович" HorizontalAlignment="Left" Margin="146,106,0,0" VerticalAlignment="Top" Height="30" Width="224"/>
+        <Label Content="Icon &quot;Папка&quot; made by kumakamu from www.flaticon.com" HorizontalAlignment="Left" Margin="38,136,0,0" VerticalAlignment="Top" Height="30" Width="332"/>
 
     </Grid>
 </Window>
