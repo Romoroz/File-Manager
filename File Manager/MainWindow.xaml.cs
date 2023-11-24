@@ -102,26 +102,35 @@ namespace File_Manager
                     {
                         if (!ext.Contains(DFitem.ElementAt(files.SelectedIndex).Remove(0, DFitem.ElementAt(files.SelectedIndex).LastIndexOf(".") == -1 ? 0 : DFitem.ElementAt(files.SelectedIndex).LastIndexOf("."))))
                         {
-                            if (d.Count == 6)
-                            {
-                                d.RemoveAt(d.Count - 1);
-                            }
-                            directory = DFitem.ElementAt(files.SelectedIndex);
-                            d.Add(directory);
-                            numspage();
-                            files.Items.Clear();
-                            DFitem.Clear();
-                            Items();
-                            if (Back.IsEnabled == false)
-                            {
-                                Back.IsEnabled = true;
-                            }
+                             if (d.Count == 6)
+                             {
+                                 d.RemoveAt(d.Count - 1);
+                             }
+                             directory = DFitem.ElementAt(files.SelectedIndex);
+                             d.Add(directory);
+                             numspage();
+                             files.Items.Clear();
+                             DFitem.Clear();
+                             Items();
+                             if (Back.IsEnabled == false)
+                             {
+                                 Back.IsEnabled = true;
+                             }
                         }
                     }
                 }
                 catch (ArgumentOutOfRangeException)
                 {
 
+                }
+                catch(UnauthorizedAccessException)
+                {
+                    Process.Start(new ProcessStartInfo() { FileName = directory, UseShellExecute = true });
+                    d.RemoveAt(d.IndexOf(d.Last()));
+                    directory = d[d.IndexOf(d.Last())];
+                    files.Items.Clear();
+                    DFitem.Clear();
+                    Items();
                 }
                 catch (Exception)
                 {
@@ -311,7 +320,6 @@ namespace File_Manager
         {
             try
             {
-                int n = 0;
                 if (LFiles.Count > 0)
                 {
                     foreach (var file in LFiles)
@@ -762,15 +770,25 @@ namespace File_Manager
 
         void CopyDir(string FromDir, string ToDir)
         {
-            Directory.CreateDirectory(ToDir);
-            foreach (string s in Directory.GetDirectories(FromDir))
+            if (FromDir != ToDir.Substring(0, FromDir.Length))
             {
-                CopyDir(s, ToDir + "\\" + System.IO.Path.GetFileName(s));
+                Directory.CreateDirectory(ToDir);
+                foreach (string s in Directory.GetDirectories(FromDir))
+                {
+                    CopyDir(s, ToDir + "\\" + System.IO.Path.GetFileName(s));
+                }
+                foreach (string s1 in Directory.GetFiles(FromDir))
+                {
+                    string s2 = ToDir + "\\" + System.IO.Path.GetFileName(s1);
+                    File.Copy(s1, s2);
+                }
             }
-            foreach (string s1 in Directory.GetFiles(FromDir))
+            else
             {
-                string s2 = ToDir + "\\" + System.IO.Path.GetFileName(s1);
-                File.Copy(s1, s2);
+                if (FromDir == ToDir.Substring(0, FromDir.Length))
+                {
+                    MessageBox.Show("Не удается вставить папку в папку", "Вставить", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
             }
         }
 
