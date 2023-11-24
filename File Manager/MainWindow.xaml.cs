@@ -33,6 +33,7 @@ namespace File_Manager
         public StringBuilder s = new StringBuilder();
         public List<string> d = new List<string>(6);
         private ItemModel file = new ItemModel("", null);
+        private List<ItemModel> LFiles = new List<ItemModel>();
         public List<string> DFitem = new List<string>();
         public bool Window = false;
         int numpage = 0;
@@ -89,28 +90,42 @@ namespace File_Manager
 
         private void files_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            try
+            if (e.ButtonState == e.LeftButton)
             {
-                if(ext.Contains(DFitem.ElementAt(files.SelectedIndex).Remove(0, DFitem.ElementAt(files.SelectedIndex).LastIndexOf("."))))
+                try
                 {
-                    Process.Start(new ProcessStartInfo() { FileName = DFitem.ElementAt(files.SelectedIndex), UseShellExecute = true });
+                    if (ext.Contains(DFitem.ElementAt(files.SelectedIndex).Remove(0, DFitem.ElementAt(files.SelectedIndex).LastIndexOf(".") == -1 ? 0 : DFitem.ElementAt(files.SelectedIndex).LastIndexOf("."))))
+                    {
+                        Process.Start(new ProcessStartInfo() { FileName = DFitem.ElementAt(files.SelectedIndex), UseShellExecute = true });
+                    }
+                    else
+                    {
+                        if (!ext.Contains(DFitem.ElementAt(files.SelectedIndex).Remove(0, DFitem.ElementAt(files.SelectedIndex).LastIndexOf(".") == -1 ? 0 : DFitem.ElementAt(files.SelectedIndex).LastIndexOf("."))))
+                        {
+                            if (d.Count == 6)
+                            {
+                                d.RemoveAt(d.Count - 1);
+                            }
+                            directory = DFitem.ElementAt(files.SelectedIndex);
+                            d.Add(directory);
+                            numspage();
+                            files.Items.Clear();
+                            DFitem.Clear();
+                            Items();
+                            if (Back.IsEnabled == false)
+                            {
+                                Back.IsEnabled = true;
+                            }
+                        }
+                    }
                 }
-            }
-            catch (Exception)
-            {
-                if (d.Count == 6)
+                catch (ArgumentOutOfRangeException)
                 {
-                    d.RemoveAt(d.Count - 1);
+
                 }
-                directory = DFitem.ElementAt(files.SelectedIndex);
-                d.Add(directory);
-                numspage();
-                files.Items.Clear();
-                DFitem.Clear();
-                Items();
-                if (Back.IsEnabled == false)
+                catch (Exception)
                 {
-                    Back.IsEnabled = true;
+
                 }
             }
         }
@@ -296,13 +311,194 @@ namespace File_Manager
         {
             try
             {
-                if (ext.Contains(file.Name.Remove(0, file.Name.LastIndexOf("."))))
+                int n = 0;
+                if (LFiles.Count > 0)
                 {
-                    File.Copy(DFitem.ElementAt(files.SelectedIndex), directory + @"\" + file.Name);
+                    foreach (var file in LFiles)
+                    {
+                        if (!File.Exists(file.Path + file.Name) ? File.Exists(file.Path + @"\" + file.Name) : File.Exists(file.Path + file.Name))
+                        {   
+                            int nfile = 1;
+                            for(int i = 0; i < files.Items.Count; i++)
+                            {
+                                if (string.Compare((files.Items[i] as ItemModel).Name, file.Name) != 0)
+                                {
+                                    if (i == files.Items.Count - 1)
+                                    { 
+                                        File.Copy((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + file.Name);
+                                        break;
+                                    }
+                                }
+                                else
+                                {
+                                    if (string.Compare((files.Items[i] as ItemModel).Name, file.Name) == 0)
+                                    {
+                                        string copyfile = "";
+                                        for (int j = 0; j < files.Items.Count; j++)
+                                        {
+                                            if (string.Compare((files.Items[j] as ItemModel).Name, file.Name.Substring(0, file.Name.LastIndexOf(".")) + " - копия" + file.Name.Remove(0, file.Name.LastIndexOf("."))) == 0)
+                                            {
+                                                copyfile = file.Name.Substring(0, file.Name.LastIndexOf(".")) + " - копия" + file.Name.Remove(0, file.Name.LastIndexOf("."));
+                                            }
+                                            else
+                                            {
+                                                if (j == files.Items.Count - 1 && copyfile == "")
+                                                {
+                                                    copyfile = "";
+                                                }
+                                            }
+                                        }
+                                        if (string.Compare(file.Name.Substring(0, file.Name.LastIndexOf(".")) + " - копия" + file.Name.Remove(0, file.Name.LastIndexOf(".")), copyfile) == 0)
+                                        {
+                                            nfile = nfile + ((string.Compare(file.Name.Substring(0, file.Name.LastIndexOf(".")) + " - копия" + file.Name.Remove(0, file.Name.LastIndexOf(".")), copyfile) == 0) ? 1 : 0);
+                                            File.Copy((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + (files.Items[i] as ItemModel).Name.Substring(0, (files.Items[i] as ItemModel).Name.LastIndexOf(".")) + $" - копия ({nfile})" + (files.Items[i] as ItemModel).Name.Remove(0, (files.Items[i] as ItemModel).Name.LastIndexOf(".")));
+                                            break;
+                                        }
+                                        else
+                                        {
+                                            File.Copy((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + (files.Items[i] as ItemModel).Name.Substring(0, (files.Items[i] as ItemModel).Name.LastIndexOf(".")) + " - копия" + (files.Items[i] as ItemModel).Name.Remove(0, (files.Items[i] as ItemModel).Name.LastIndexOf(".")));
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (!Directory.Exists(file.Path + file.Name) ? Directory.Exists(file.Path + @"\" + file.Name) : Directory.Exists(file.Path + file.Name))
+                            {
+                                for (int i = 0; i < files.Items.Count; i++)
+                                {
+                                    if ((files.Items[i] as ItemModel).Name.Contains(file.Name))
+                                    {
+                                        if (n < (files.Items[i] as ItemModel).Name.Length)
+                                        {
+                                            n = (files.Items[i] as ItemModel).Name.Length;
+                                        }
+                                    }
+                                }
+                                for (int i = 0; i < files.Items.Count; i++)
+                                {
+                                    if ((files.Items[i] as ItemModel).Name.Contains(file.Name) && n == (files.Items[i] as ItemModel).Name.Length)
+                                    {
+                                        CopyDir((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + (files.Items[i] as ItemModel).Name + " - копия");
+                                    }    
+                                }
+                                if (!files.Items.Contains(file.Name))
+                                {
+                                    CopyDir((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + file.Name);
+                                }
+                            }
+                        }
+                        files.Items.Clear();
+                        DFitem.Clear();
+                        Items();
+                    }
                 }
                 else
                 {
-                    CopyDir(file.Path + file.Name, directory);
+                    if (LFiles.Count == 0)
+                    {
+                        
+                        if (!File.Exists(file.Path + file.Name) ? File.Exists(file.Path + @"\" + file.Name) : File.Exists(file.Path + file.Name))
+                        {
+                            /*
+                            for (int i = 0; i < files.Items.Count; i++)
+                            {
+                                if ((files.Items[i] as ItemModel).Name.Contains(file.Name.Substring(0, file.Name.LastIndexOf("."))))
+                                {
+                                    if (n < (files.Items[i] as ItemModel).Name.Length)
+                                    {
+                                        n = (files.Items[i] as ItemModel).Name.Length;
+                                    }
+                                }
+                            }
+                            for (int i = 0; i < files.Items.Count; i++)
+                            {
+                                if ((files.Items[i] as ItemModel).Name.Contains(file.Name.Substring(0, file.Name.LastIndexOf("."))) && n == (files.Items[i] as ItemModel).Name.Length)
+                                {
+                                    File.Copy((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + (files.Items[i] as ItemModel).Name.Substring(0, (files.Items[i] as ItemModel).Name.LastIndexOf(".")) + " - копия" + (files.Items[i] as ItemModel).Name.Remove(0, (files.Items[i] as ItemModel).Name.LastIndexOf(".")));
+                                }
+                            }
+
+                            if (!files.Items.Contains(file.Name))
+                            {
+                                File.Copy((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + file.Name);
+                            }
+                            */
+                            int nfile = 1;
+                            for (int i = 0; i < files.Items.Count; i++)
+                            {
+                                if (string.Compare((files.Items[i] as ItemModel).Name, file.Name) != 0)
+                                {
+                                    if (i == files.Items.Count - 1)
+                                    {
+                                        File.Copy((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + file.Name);
+                                        break;
+                                    }
+                                }
+                                else
+                                {
+                                    if (string.Compare((files.Items[i] as ItemModel).Name, file.Name) == 0)
+                                    {
+                                        string copyfile = "";
+                                        for (int j = 0; j < files.Items.Count; j++)
+                                        {
+                                            if (string.Compare((files.Items[j] as ItemModel).Name, file.Name.Substring(0, file.Name.LastIndexOf(".")) + " - копия" + file.Name.Remove(0, file.Name.LastIndexOf("."))) == 0)
+                                            {
+                                                copyfile = file.Name.Substring(0, file.Name.LastIndexOf(".")) + " - копия" + file.Name.Remove(0, file.Name.LastIndexOf("."));
+                                            }
+                                            else
+                                            {
+                                                if (j == files.Items.Count - 1 && copyfile == "")
+                                                {
+                                                    copyfile = "";
+                                                }
+                                            }
+                                        }
+                                        if (string.Compare(file.Name.Substring(0, file.Name.LastIndexOf(".")) + " - копия" + file.Name.Remove(0, file.Name.LastIndexOf(".")), copyfile) == 0)
+                                        {
+                                            nfile = nfile + ((string.Compare(file.Name.Substring(0, file.Name.LastIndexOf(".")) + " - копия" + file.Name.Remove(0, file.Name.LastIndexOf(".")), copyfile) == 0) ? 1 : 0);
+                                            File.Copy((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + (files.Items[i] as ItemModel).Name.Substring(0, (files.Items[i] as ItemModel).Name.LastIndexOf(".")) + $" - копия ({nfile})" + (files.Items[i] as ItemModel).Name.Remove(0, (files.Items[i] as ItemModel).Name.LastIndexOf(".")));
+                                            break;
+                                        }
+                                        else
+                                        {
+                                            File.Copy((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + (files.Items[i] as ItemModel).Name.Substring(0, (files.Items[i] as ItemModel).Name.LastIndexOf(".")) + " - копия" + (files.Items[i] as ItemModel).Name.Remove(0, (files.Items[i] as ItemModel).Name.LastIndexOf(".")));
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (!Directory.Exists(file.Path + file.Name) ? Directory.Exists(file.Path + @"\" + file.Name) : Directory.Exists(file.Path + file.Name))
+                            {
+                                for (int i = 0; i < files.Items.Count; i++)
+                                {
+                                    if ((files.Items[i] as ItemModel).Name.Contains(file.Name))
+                                    {
+                                        if (n < (files.Items[i] as ItemModel).Name.Length)
+                                        {
+                                            n = (files.Items[i] as ItemModel).Name.Length;
+                                        }
+                                    }
+                                }
+                                for (int i = 0; i < files.Items.Count; i++)
+                                {
+                                    if ((files.Items[i] as ItemModel).Name.Contains(file.Name) && n == (files.Items[i] as ItemModel).Name.Length)
+                                    {
+                                        CopyDir((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + (files.Items[i] as ItemModel).Name + " - копия");
+                                    }   
+                                }
+                                if (!files.Items.Contains(file.Name))
+                                {
+                                    CopyDir((file.Path.EndsWith(@"\") ? file.Path : file.Path + @"\") + file.Name, directory + @"\" + file.Name);
+                                }
+                            }
+                        }
+                    }
                 }
                 files.Items.Clear();
                 DFitem.Clear();
@@ -310,14 +506,12 @@ namespace File_Manager
             }
             catch (ArgumentOutOfRangeException) 
             {
-                CopyDir(file.Path + file.Name, directory + @"\" + file.Name);
                 files.Items.Clear();
                 DFitem.Clear();
                 Items();
             }
             catch (Exception)
             {
-                File.Copy(DFitem.ElementAt(files.SelectedIndex), directory + @"\" + file.Name + " - копия");
                 files.Items.Clear();
                 DFitem.Clear();
                 Items();
@@ -326,21 +520,44 @@ namespace File_Manager
 
         private void Copy_Click(object sender, RoutedEventArgs e)
         {
-            file = (ItemModel)files.SelectedItem;
+            if(files.SelectedItems.Count > 1)
+            {
+                foreach(var file in files.SelectedItems)
+                {
+                    LFiles.Add((ItemModel)file);
+                    (file as ItemModel).Path = directory;
+                }
+            }
+            else
+            if (files.SelectedItems.Count > 0)
+            { 
+                file = (ItemModel)files.SelectedItem; 
+            }
             file.Path = directory;
         }
 
         private void Cut_Click(object sender, RoutedEventArgs e)
         {
-            file = (ItemModel)files.SelectedItem;
-            file.Path = directory;
-            ListBoxItem item = new ListBoxItem();
-            item.Content = file;
-            item.Background = System.Windows.Media.Brushes.Gray;
-            int index = files.SelectedIndex;
-            files.Items.RemoveAt(index);
-            DFitem.RemoveAt(index);
-            files.Items.Insert(index, new ItemModel((item.Content as ItemModel).Name, (item.Content as ItemModel).Image));
+            if (files.SelectedItems.Count > 1)
+            {
+                foreach (var file in files.SelectedItems)
+                {
+                    LFiles.Add((ItemModel)file);
+                }
+                file.Path = directory;
+            }
+            else
+            if (files.SelectedItems.Count > 0)
+            {
+                file = (ItemModel)files.SelectedItem;
+                file.Path = directory;
+                ListBoxItem item = new ListBoxItem();
+                item.Content = file;
+                item.Background = System.Windows.Media.Brushes.Gray;
+                int index = files.SelectedIndex;
+                files.Items.RemoveAt(index);
+                files.Items.Insert(index, new ItemModel((item.Content as ItemModel).Name, (item.Content as ItemModel).Image));
+            }
         }
 
         private void Rename_Click(object sender, RoutedEventArgs e)
@@ -395,10 +612,21 @@ namespace File_Manager
                             }
                             else
                             {
-                                if (File.Exists(directory + @"\" + (file as ItemModel).Name))
+                                if (directory.EndsWith("\\") || directory.EndsWith(@"\"))
                                 {
-                                    File.Delete(DFitem[DFitem.IndexOf(directory + @"\" + (file as ItemModel).Name)]);
-                                    DFitem.RemoveAt(DFitem.IndexOf(directory + @"\" + (file as ItemModel).Name));
+                                    if (File.Exists(directory + @"\" + (file as ItemModel).Name))
+                                    {
+                                        File.Delete(DFitem[DFitem.IndexOf(directory + (file as ItemModel).Name)]);
+                                        DFitem.RemoveAt(DFitem.IndexOf(directory + (file as ItemModel).Name));
+                                    }
+                                }
+                                else
+                                {
+                                    if (File.Exists(directory + @"\" + (file as ItemModel).Name))
+                                    {
+                                        File.Delete(DFitem[DFitem.IndexOf(directory + @"\" + (file as ItemModel).Name)]);
+                                        DFitem.RemoveAt(DFitem.IndexOf(directory + @"\" + (file as ItemModel).Name));
+                                    }
                                 }
                             }
                         }
@@ -430,7 +658,6 @@ namespace File_Manager
                 }
                 catch(Exception)
                 {
-
                 }
             }
         }
@@ -533,6 +760,17 @@ namespace File_Manager
                     File.Delete(file);
                 Directory.Delete(Dir);
 
+        }
+
+        private void files_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if(files.SelectedItems.Count == 0)
+            {
+                if(MessageBox.Show("Вставить файл (файлы)/ папку (папки)?", "Вставить", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
+                {
+                    Paste_Click(sender, e);
+                }
+            }
         }
     }
 }

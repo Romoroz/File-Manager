@@ -20,7 +20,7 @@
                     <TextBox x:Name="path" HorizontalAlignment="Left" Height="21" Margin="66,10,0,0" TextWrapping="Wrap" Text="TextBox" VerticalAlignment="Top" Width="601" TextChanged="TextBox_TextChanged" KeyDown="Path_KeyDown"/>
                     <Label x:Name="Путь" Content="Путь:" HorizontalAlignment="Left" Margin="10,5,0,0" VerticalAlignment="Top"/>
                     <Button x:Name="Обзор" Content="Обзор" HorizontalAlignment="Left" Margin="684,11,0,0" VerticalAlignment="Top" Width="80" Click="Обзор_Click"/>
-                    <ListBox x:Name="files" Margin="10,64,10,10" MouseDoubleClick="files_MouseDoubleClick" SelectionMode="Extended">
+                    <ListBox x:Name="files" Margin="10,64,10,10" MouseDoubleClick="files_MouseDoubleClick" SelectionMode="Extended" MouseRightButtonDown="files_MouseRightButtonDown">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
@@ -30,7 +30,7 @@
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                         <ListBox.ItemContainerStyle>
-                            <Style TargetType="ListBoxItem">
+                            <Style TargetType="{x:Type ListBoxItem}">
                                 <Setter x:Name="contextmenu" Property="ContextMenu">
                                     <Setter.Value>
                                         <ContextMenu>
