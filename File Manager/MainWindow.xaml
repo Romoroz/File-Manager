@@ -7,6 +7,23 @@
         xmlns:VisualBasic="clr-namespace:Microsoft.VisualBasic;assembly=Microsoft.VisualBasic.Core" xmlns:System="clr-namespace:System;assembly=System.Runtime" x:Name="File_Manager1" x:Class="File_Manager.MainWindow"
         mc:Ignorable="d"
         Title="File Manager" Height="476" Width="817" SizeChanged="File_Manager1_SizeChanged">
+    <Window.Resources>
+        <ItemsPanelTemplate x:Key="Panel">
+            <UniformGrid Columns="2"/>
+        </ItemsPanelTemplate>
+        <DataTemplate x:Key="View">
+            <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
+                <Image Source="{Binding Image}" MaxWidth="20" MaxHeight="20" Margin="0,0,5,0"/>
+                <TextBlock Text="{Binding Name}"/>
+            </StackPanel>
+        </DataTemplate>
+        <DataTemplate x:Key="View2">
+            <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
+                <Image Source="{Binding Image}" MaxWidth="20" MaxHeight="20" Margin="0,0,5,0"/>
+                <TextBlock Text="{Binding Name}"/>
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
     <Grid x:Name="File_Manager" Loaded="File_Manager_Loaded">
         <Grid.ColumnDefinitions>
             <ColumnDefinition/>
@@ -24,7 +41,7 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <StackPanel Orientation="Horizontal" FlowDirection="LeftToRight">
-                                    <Image Source="{Binding Image}" MaxWidth="20" MaxHeight="20" Margin="0,0,5,0"/>
+                                    <Image Source="{Binding Image}" MaxWidth="30" MaxHeight="30" Margin="0,0,5,0"/>
                                     <TextBlock Text="{Binding Name}"/>
                                 </StackPanel>
                             </DataTemplate>
@@ -55,7 +72,7 @@
                                                     </Style>
                                                 </MenuItem.Style>
                                             </MenuItem>
-                                            <MenuItem x:Name="Paste" Header="Вставить">
+                                            <MenuItem x:Name="Paste" Header="Вставить" Visibility="Collapsed">
                                                 <MenuItem.Style>
                                                     <Style TargetType="MenuItem">
                                                         <EventSetter Event="Click" Handler="Paste_Click"/>

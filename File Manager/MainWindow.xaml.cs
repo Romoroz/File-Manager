@@ -39,7 +39,6 @@ namespace File_Manager
         public bool cut = false;
         int numpage = 0;
 
-
         public MainWindow()
         {
             InitializeComponent();
@@ -541,6 +540,8 @@ namespace File_Manager
                             }
                         }
                     }
+                    MenuItem menu = (MenuItem)sender;
+                    menu.Visibility = Visibility.Collapsed;
                     files.Items.Clear();
                     DFitem.Clear();
                     Items();
@@ -562,12 +563,16 @@ namespace File_Manager
 
         private void Copy_Click(object sender, RoutedEventArgs e)
         {
-            if(files.SelectedItems.Count > 1)
+            MenuItem item = (MenuItem)sender;
+            ContextMenu menu = (ContextMenu)item.Parent;
+            MenuItem item3 = (MenuItem)menu.Items[3];
+            item3.Visibility = Visibility.Visible;
+            if (files.SelectedItems.Count > 1)
             {
-                foreach(var file in files.SelectedItems)
+                foreach(ItemModel file in files.SelectedItems)
                 {
-                    LFiles.Add((ItemModel)file);
-                    (file as ItemModel).Path = directory;
+                    LFiles.Add(file);
+                    file.Path = directory;
                 }
             }
             else
@@ -580,6 +585,10 @@ namespace File_Manager
 
         private void Cut_Click(object sender, RoutedEventArgs e)
         {
+            MenuItem mitem = (MenuItem)sender;
+            ContextMenu menu = (ContextMenu)mitem.Parent;
+            MenuItem item3 = (MenuItem)menu.Items[3];
+            item3.Visibility = Visibility.Visible;
             if (files.SelectedItems.Count > 1)
             {
                 foreach (var file in files.SelectedItems)

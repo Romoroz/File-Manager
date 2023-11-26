@@ -22,7 +22,6 @@ namespace File_Manager
             Path = path;
         }
 
-
         public string Name { get; set; }
         public ImageSource Image { get; set; }
 
