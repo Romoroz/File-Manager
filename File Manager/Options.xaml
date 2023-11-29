@@ -8,10 +8,29 @@
         Title="Options" Height="296" Width="544">
     <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="225*"/>
-            <ColumnDefinition Width="43*"/>
-            <ColumnDefinition Width="532*"/>
+            <ColumnDefinition/>
         </Grid.ColumnDefinitions>
+        <CheckBox x:Name="extent" Content="показывать расширение каждого файла" HorizontalAlignment="Left" Margin="30,41,0,0" VerticalAlignment="Top" Checked="CheckBox_Checked"/>
+        <Button Content="OK" HorizontalAlignment="Left" Margin="361,238,0,0" VerticalAlignment="Top" Click="Button_Click" RenderTransformOrigin="0.5,0.5" Width="60" Height="19">
+            <Button.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="0.459"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Button.RenderTransform>
+        </Button>
+        <Button x:Name="Cancel" Content="Отмена" HorizontalAlignment="Left" Margin="446,238,0,0" VerticalAlignment="Top" RenderTransformOrigin="0.5,0.5" Width="77" Click="Cancel_Click" IsCancel="True">
+            <Button.RenderTransform>
+                <TransformGroup>
+                    <ScaleTransform/>
+                    <SkewTransform/>
+                    <RotateTransform Angle="0.091"/>
+                    <TranslateTransform/>
+                </TransformGroup>
+            </Button.RenderTransform>
+        </Button>
 
     </Grid>
 </Window>
